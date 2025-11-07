@@ -1,0 +1,203 @@
+/* style.css - Versão Aprimorada */
+:root {
+    --primary-color: #1D4221;
+    --secondary-color: #64A712;
+    --accent-color: #3A7D34;
+    --light-color: #FFFFFF;
+    --dark-color: #0F2815;
+    --highlight-color: #8BC34A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+    color: var(--light-color);
+    font-family: "Bai Jamjuree", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+main {
+    text-align: center;
+    max-width: 800px;
+    width: 90%;
+    background: rgba(15, 40, 21, 0.8);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--secondary-color);
+}
+
+.passo {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.passo.ativo {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.passo img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.passo p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    text-align: justify;
+    padding: 0 10px;
+}
+
+.btn-proximo {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+    color: var(--light-color);
+    font-family: "Bai Jamjuree", sans-serif;
+    font-weight: 600;
+    border: none;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-proximo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, var(--highlight-color) 0%, var(--secondary-color) 100%);
+}
+
+.btn-proximo:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.btn-proximo::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.btn-proximo:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* Barra de progresso */
+.progress-container {
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--dark-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--highlight-color));
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Indicador de localização */
+.location-indicator {
+    display: inline-block;
+    background: rgba(100, 167, 18, 0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    border: 1px solid var(--secondary-color);
+}
+
+/* Mensagem final */
+.final-message {
+    text-align: center;
+    font-size: 1.3rem;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(100, 167, 18, 0.2);
+    border-radius: 10px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    main {
+        padding: 20px;
+    }
+    
+    .passo p {
+        font-size: 1.1rem;
+    }
+    
+    .btn-proximo {
+        padding: 12px 20px;
+        font-size: 1rem;
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 15px;
+    }
+    
+    .passo p {
+        font-size: 1rem;
+        padding: 0 5px;
+    }
+    
+    .btn-proximo {
+        padding: 10px 15px;
+    }
+}
